@@ -11,7 +11,10 @@ interface Props {
 
 export function CheckpointTable({ route, active, onSelect }: Props) {
   const activeRow = useRef<HTMLTableRowElement>(null)
-  useEffect(() => activeRow.current?.scrollIntoView({ block: 'nearest' }), [active])
+  useEffect(() => {
+    // Braces matter: newer browsers return a promise here, which React would take for a cleanup.
+    activeRow.current?.scrollIntoView({ block: 'nearest' })
+  }, [active])
 
   return (
     <section className="checkpoints">
