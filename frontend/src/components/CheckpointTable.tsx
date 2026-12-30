@@ -48,7 +48,7 @@ export function CheckpointTable({ route, active, onSelect }: Props) {
               >
                 <td>
                   <button type="button">
-                    Mile {Math.round(c.mile)} · {c.near}
+                    Mile {Math.round(c.mile)}: {c.near}
                   </button>
                   <small>{clock(c.eta, c.timezone)}</small>
                 </td>

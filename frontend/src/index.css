@@ -1,17 +1,19 @@
 :root {
-  --ink: #0b2b33;
-  --ink-soft: #4c656c;
-  --line: #d9e2e3;
+  /* Road signs: warning yellow and asphalt. Every other strong colour means risk. */
+  --ink: #15171a;
+  --ink-soft: #595d63;
+  --line: #dcdcd7;
   --surface: #ffffff;
-  --wash: #f3f7f7;
-  --brand: #043f4c;
-  --brand-soft: #e2f1ef;
+  --wash: #f4f4f0;
+  --sign: #ffc917;
+  --sign-soft: #fff3c9;
+  --focus: #0b57d0;
   --danger: #a31f2c;
-  --radius: 10px;
-  --shadow: 0 6px 24px rgb(4 45 55 / 16%);
+  --radius: 4px;
+  --shadow: 0 4px 16px rgb(0 0 0 / 22%);
 
-  font-family: 'Inter Variable', system-ui, sans-serif;
-  font-size: 15px;
+  font-family: 'Overpass Variable', system-ui, sans-serif;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--ink);
   color-scheme: light;
@@ -43,7 +45,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid #0a8f86;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -54,57 +56,83 @@ small,
   color: var(--ink-soft);
 }
 
-/* Layout */
+/* Layout: trip form across the top, map with its forecast dock, results on the right */
 
 .app {
   display: grid;
-  grid-template-columns: 420px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   height: 100dvh;
 }
 
+.planner {
+  position: relative;
+  z-index: 5;
+  grid-column: 1 / -1;
+  padding: 16px 24px 18px;
+  background: var(--sign);
+  border-bottom: 4px solid var(--ink);
+}
+
+.planner h1 {
+  display: inline;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.planner > p {
+  display: inline;
+  margin-left: 12px;
+}
+
 .panel {
+  width: 440px;
+  padding: 20px;
   overflow-y: auto;
   background: var(--surface);
-  border-right: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
-.panel header {
-  padding: 20px;
-  color: #fff;
-  background: var(--brand);
-}
-
-.panel h1 {
-  font-size: 1.2rem;
-  letter-spacing: -0.01em;
-}
-
-.panel header p {
-  margin-top: 2px;
-  font-size: 0.87rem;
-  color: #c4dcdc;
-}
-
-.panel > .alert {
-  margin: 0 20px 20px;
+.progress {
+  font-weight: 600;
 }
 
 .stage {
   position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
   min-height: 0;
 }
 
 .map {
-  position: absolute;
-  inset: 0;
+  min-height: 0;
 }
 
 /* Form */
 
 .trip-form {
   display: grid;
-  gap: 14px;
-  padding: 20px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) 240px 92px 250px auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.trip-form > .alert {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.planner .hint {
+  color: inherit;
+}
+
+.example {
+  position: absolute;
+  top: 22px;
+  right: 24px;
 }
 
 .field label,
@@ -117,17 +145,11 @@ small,
 
 .field > input {
   width: 100%;
-  height: 40px;
+  height: 44px;
   padding: 0 10px;
   background: var(--surface);
-  border: 1px solid #b9c8ca;
-  border-radius: 8px;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 110px;
-  gap: 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
 }
 
 .place {
@@ -158,7 +180,7 @@ small,
 
 .options [aria-selected='true'],
 .options [role='option']:hover {
-  background: var(--brand-soft);
+  background: var(--sign-soft);
 }
 
 .search-option {
@@ -171,10 +193,7 @@ small,
 
 .segments {
   display: flex;
-  padding: 3px;
-  background: var(--wash);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  gap: 6px;
 }
 
 .segments label {
@@ -193,34 +212,45 @@ small,
 
 .segments span {
   display: block;
-  padding: 6px 10px;
-  font-size: 0.87rem;
+  padding: 7px 10px;
+  font-size: 0.9rem;
   text-align: center;
   white-space: nowrap;
-  border-radius: 6px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.planner .segments span {
+  padding-block: 9px;
+  border-color: var(--ink);
 }
 
 .segments input:checked + span {
-  color: #fff;
-  background: var(--brand);
+  font-weight: 700;
+  color: var(--sign);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .segments input:focus-visible + span {
-  outline: 2px solid #0a8f86;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 .primary {
   height: 44px;
-  font-weight: 600;
+  padding: 0 20px;
+  font-weight: 700;
+  white-space: nowrap;
   color: #fff;
-  background: var(--brand);
+  background: var(--ink);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .primary:hover {
-  background: #075565;
+  background: #35383d;
 }
 
 .primary:disabled {
@@ -231,7 +261,7 @@ small,
 .link {
   padding: 0;
   font-size: 0.87rem;
-  color: #076a72;
+  color: inherit;
   text-decoration: underline;
   background: none;
   border: 0;
@@ -258,50 +288,50 @@ small,
 .results {
   display: grid;
   gap: 14px;
-  padding: 0 20px 20px;
 }
 
+/* Drawn like a highway sign: dark plate with a thin line just inside its edge. */
 .verdict {
-  padding: 12px 14px;
-  background: var(--brand-soft);
-  border-radius: var(--radius);
+  padding: 16px 18px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 10px;
+  outline: 2px solid var(--sign);
+  outline-offset: -7px;
 }
 
 .verdict.is-blocked {
-  color: #fff;
   background: #5c1f78;
+  outline-color: #fff;
 }
 
 .verdict strong {
-  font-size: 1.1rem;
-}
-
-.verdict p {
-  font-size: 0.87rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .route-list {
-  display: grid;
-  gap: 8px;
+  border-top: 1px solid var(--line);
 }
 
 .route-card {
   display: grid;
-  gap: 6px;
-  padding: 12px;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 12px;
   text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .route-card:hover {
-  border-color: #8fb0b3;
+  background: var(--wash);
 }
 
 .route-card.is-selected {
-  border-color: var(--brand);
-  box-shadow: inset 0 0 0 1px var(--brand);
+  background: var(--sign-soft);
 }
 
 .route-top,
@@ -313,28 +343,39 @@ small,
 }
 
 .route-top strong {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
 }
 
+/* A diamond warning sign. */
 .route-letter {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  font-size: 0.87rem;
-  font-weight: 700;
-  color: #fff;
-  background: var(--brand);
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  font-weight: 800;
+}
+
+.route-letter::before {
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  content: '';
+  background: var(--sign);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  transform: rotate(45deg);
 }
 
 .tag {
   margin-left: auto;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-size: 0.8rem;
-  font-weight: 600;
-  background: #bfe8dd;
-  border-radius: 99px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--radius);
 }
 
 .route-roads,
@@ -344,15 +385,31 @@ small,
   color: var(--ink-soft);
 }
 
+/* The route as a road, coloured by risk, with a dashed centre line. */
 .risk-strip {
+  position: relative;
   display: flex;
-  height: 8px;
+  height: 14px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 3px;
+}
+
+.risk-strip::after {
+  position: absolute;
+  inset: 6px 0;
+  pointer-events: none;
+  content: '';
+  background: repeating-linear-gradient(to right, #fff 0 10px, transparent 10px 20px);
 }
 
 .risk-strip span {
   flex-basis: 0;
+}
+
+.route-bottom > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
 }
 
 .risk-badge {
@@ -429,7 +486,7 @@ tbody tr {
 
 tbody tr:hover,
 tbody tr.is-active {
-  background: var(--brand-soft);
+  background: var(--sign-soft);
 }
 
 .number {
@@ -445,17 +502,11 @@ tbody tr.is-active {
 /* Heatmap controls */
 
 .forecast {
-  position: absolute;
-  bottom: 34px;
-  left: 50%;
   display: grid;
   gap: 6px;
-  width: min(720px, calc(100% - 32px));
-  padding: 12px 16px;
+  padding: 12px 24px;
   background: var(--surface);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  transform: translateX(-50%);
+  border-top: 1px solid var(--line);
 }
 
 .forecast-head {
@@ -470,13 +521,13 @@ tbody tr.is-active {
 
 .play {
   flex: none;
-  width: 38px;
-  height: 38px;
-  font-size: 0.8rem;
-  color: #fff;
-  background: var(--brand);
+  width: 44px;
+  height: 44px;
+  font-size: 0.85rem;
+  color: var(--sign);
+  background: var(--ink);
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius);
 }
 
 .forecast-time {
@@ -502,7 +553,7 @@ input[type='range']::-webkit-slider-runnable-track {
   height: 6px;
   background: linear-gradient(
     to right,
-    var(--brand) var(--progress),
+    var(--ink) var(--progress),
     var(--line) var(--progress)
   );
   border-radius: 3px;
@@ -516,7 +567,7 @@ input[type='range']::-moz-range-track {
 
 input[type='range']::-moz-range-progress {
   height: 6px;
-  background: var(--brand);
+  background: var(--ink);
   border-radius: 3px;
 }
 
@@ -525,7 +576,7 @@ input[type='range']::-webkit-slider-thumb {
   height: 20px;
   margin-top: -7px;
   appearance: none;
-  background: var(--brand);
+  background: var(--ink);
   border: 3px solid #fff;
   border-radius: 50%;
   box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
@@ -534,7 +585,7 @@ input[type='range']::-webkit-slider-thumb {
 input[type='range']::-moz-range-thumb {
   width: 14px;
   height: 14px;
-  background: var(--brand);
+  background: var(--ink);
   border: 3px solid #fff;
   border-radius: 50%;
   box-shadow: 0 1px 5px rgb(0 0 0 / 40%);
@@ -574,34 +625,40 @@ input[type='range']::-moz-range-thumb {
 
 /* Map elements created by MapLibre */
 
+.maplibregl-map {
+  font-family: inherit;
+}
+
 .route-label {
   padding: 3px 9px;
   font-size: 0.83rem;
   font-weight: 600;
   background: #fff;
-  border: 1px solid #8fb0b3;
-  border-radius: 99px;
-  box-shadow: 0 2px 8px rgb(4 45 55 / 20%);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
 }
 
 .route-label.is-selected {
   z-index: 1;
-  color: #fff;
-  background: var(--brand);
-  border-color: var(--brand);
+  color: var(--sign);
+  background: var(--ink);
 }
 
 .truck {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  font-size: 17px;
+  width: 36px;
+  height: 36px;
   pointer-events: none;
-  background: #fff;
-  border: 2px solid var(--brand);
+  background: var(--sign);
+  border: 2px solid var(--ink);
   border-radius: 50%;
+}
+
+.truck svg {
+  width: 22px;
 }
 
 .maplibregl-popup {
@@ -637,47 +694,77 @@ input[type='range']::-moz-range-thumb {
   margin: 0;
 }
 
-@media (max-width: 860px) {
-  .app {
-    display: flex;
-    flex-direction: column;
-    height: auto;
+@media (max-width: 1240px) {
+  .trip-form {
+    grid-template-columns: 240px 92px minmax(0, 1fr) auto;
+  }
+
+  .place {
+    grid-column: span 2;
+  }
+
+  .trip-form > .alert {
+    grid-row: 3;
   }
 
   .panel {
-    display: contents;
-  }
-
-  .panel header {
-    order: 0;
-  }
-
-  .trip-form,
-  .panel > .alert {
-    order: 1;
-  }
-
-  .stage {
-    display: flex;
-    flex-direction: column;
-    order: 2;
-  }
-
-  .map {
-    position: relative;
-    inset: auto;
-    height: 58vh;
-  }
-
-  .forecast {
-    position: static;
-    width: 100%;
-    border-radius: 0;
-    transform: none;
+    width: 380px;
   }
 
   .forecast-head {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 860px) {
+  .app {
+    display: block;
+    height: auto;
+  }
+
+  .planner {
+    padding: 16px;
+  }
+
+  .planner h1,
+  .planner > p {
+    display: block;
+    margin: 0;
+  }
+
+  .trip-form {
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+
+  .trip-form > * {
+    grid-row: auto !important;
+    grid-column: 1 / -1;
+  }
+
+  .trip-form > .departure,
+  .trip-form > .load {
+    grid-column: auto;
+  }
+
+  .primary {
+    height: 48px;
+  }
+
+  .example {
+    position: static;
+    min-height: 32px;
+  }
+
+  .stage {
+    display: block;
+  }
+
+  .map {
+    height: 58vh;
+  }
+
+  .forecast {
+    padding-inline: 16px;
   }
 
   .forecast .segments {
@@ -686,11 +773,12 @@ input[type='range']::-moz-range-thumb {
   }
 
   .segments span {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 
-  .results {
-    order: 3;
-    padding-top: 20px;
+  .panel {
+    width: auto;
+    padding: 16px;
+    border: 0;
   }
 }

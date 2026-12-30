@@ -32,7 +32,7 @@ export function checkpointPopup(checkpoint: Checkpoint): HTMLElement {
   }
 
   const root = element('div', 'popup')
-  const title = `Mile ${Math.round(checkpoint.mile)} · ${checkpoint.near}`
+  const title = `Mile ${Math.round(checkpoint.mile)}: ${checkpoint.near}`
   root.append(element('div', 'popup-title', title), risk, facts)
   return root
 }

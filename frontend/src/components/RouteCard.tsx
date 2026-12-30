@@ -17,7 +17,7 @@ export function RouteCard({ route, recommended, selected, onSelect }: Props) {
     .filter(({ value }) => value > 0)
     .reverse()
     .map(({ value, label }) => `${label} ${miles(value)}`)
-    .join(' · ')
+    .join(', ')
 
   return (
     <button

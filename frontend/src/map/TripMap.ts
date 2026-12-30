@@ -35,7 +35,7 @@ const STYLE: StyleSpecification = {
     },
   },
   layers: [
-    { id: 'background', type: 'background', paint: { 'background-color': '#eef1f1' } },
+    { id: 'background', type: 'background', paint: { 'background-color': '#efefec' } },
     {
       id: 'osm',
       type: 'raster',
@@ -60,6 +60,9 @@ const byZoom = (far: number, near: number): ExpressionSpecification => [
   7,
   near,
 ]
+
+const TRUCK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 6h13v10H1zM15 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="2.5" fill="currentColor" stroke="#ffc917" stroke-width="1.5"/><circle cx="18" cy="17.5" r="2.5" fill="currentColor" stroke="#ffc917" stroke-width="1.5"/></svg>'
 
 const HIT_LAYERS = ['checkpoints-selected', 'checkpoints-other', 'route-hit']
 
@@ -97,7 +100,7 @@ export class TripMap {
     this.map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
     const truck = document.createElement('div')
     truck.className = 'truck'
-    truck.textContent = '🚚'
+    truck.innerHTML = TRUCK_ICON
     truck.title = 'Truck position at the selected hour'
     this.truck = new Marker({ element: truck })
     // "style.load" rather than "load": the routes shouldn't wait for slow map tiles.
@@ -131,9 +134,10 @@ export class TripMap {
       routePath(route).forEach((point) => bounds.extend(point))
       this.labels.set(route.id, this.addLabel(route, trip.routes))
     }
+    this.map.resize() // the results panel has just taken part of the map's width
     const small = this.map.getContainer().clientWidth < 600
     this.map.fitBounds(bounds, {
-      padding: small ? 40 : { top: 90, bottom: 170, left: 70, right: 70 },
+      padding: small ? 40 : { top: 80, bottom: 60, left: 70, right: 70 },
       duration: 900,
     })
   }
@@ -197,7 +201,7 @@ export class TripMap {
     const element = document.createElement('button')
     element.type = 'button'
     element.className = 'route-label'
-    element.textContent = `${routeLetter(route.rank)} · ${duration(route.duration_seconds)}`
+    element.textContent = `${routeLetter(route.rank)}: ${duration(route.duration_seconds)}`
     element.addEventListener('click', (event) => {
       event.stopPropagation()
       this.events.onSelectRoute(route.id)
@@ -236,7 +240,7 @@ export class TripMap {
     line('route-other-casing', '#ffffff', 6)
     line('route-other', RISK_COLOR, 3)
     circle('checkpoints-other', 4, 1)
-    line('route-selected-casing', '#0b2b33', 10)
+    line('route-selected-casing', '#15171a', 10)
     line('route-selected', RISK_COLOR, 6)
     circle('checkpoints-selected', 7, 2)
     line('route-hit', '#000000', 20, 0)

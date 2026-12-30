@@ -34,27 +34,11 @@ export default function App() {
 
   return (
     <div className="app">
-      <aside className="panel">
-        <header>
-          <h1>Weather-Aware Truck Routing</h1>
-          <p>Compare routes by the weather you will meet on the way.</p>
-        </header>
+      <header className="planner">
+        <h1>Weather-Aware Truck Routing</h1>
+        <p>Compare routes by the weather you will meet on the way.</p>
         <TripForm busy={planning} onSubmit={submit} />
-        {error && (
-          <p className="alert" role="alert">
-            {error}
-          </p>
-        )}
-        {trip && selected && (
-          <Results
-            trip={trip}
-            selected={selected}
-            checkpoint={checkpoint}
-            onSelectRoute={selectRoute}
-            onSelectCheckpoint={setCheckpoint}
-          />
-        )}
-      </aside>
+      </header>
       <main className="stage">
         <MapView
           trip={trip}
@@ -80,6 +64,29 @@ export default function App() {
           />
         )}
       </main>
+      {(planning || error || trip) && (
+        <aside className="panel" aria-label="Routes">
+          {planning && (
+            <p className="progress" role="status">
+              Finding routes and reading the forecast along each one…
+            </p>
+          )}
+          {error && (
+            <p className="alert" role="alert">
+              {error}
+            </p>
+          )}
+          {trip && selected && (
+            <Results
+              trip={trip}
+              selected={selected}
+              checkpoint={checkpoint}
+              onSelectRoute={selectRoute}
+              onSelectCheckpoint={setCheckpoint}
+            />
+          )}
+        </aside>
+      )}
     </div>
   )
 }

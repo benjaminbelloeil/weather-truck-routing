@@ -48,37 +48,35 @@ export const TripForm = memo(function TripForm({ busy, onSubmit }: Props) {
     <form className="trip-form" onSubmit={submit}>
       <PlaceInput label="Origin" value={origin} onChange={setOrigin} />
       <PlaceInput label="Destination" value={destination} onChange={setDestination} />
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor="departure">
-            Departure <span className="hint">{origin ? 'origin time' : 'local time'}</span>
-          </label>
-          <input
-            id="departure"
-            type="datetime-local"
-            required
-            value={departureValue}
-            onChange={(event) => setDeparture(event.target.value)}
-          />
-        </div>
-        <div className="field load">
-          <label htmlFor="load">
-            Load <span className="hint">lb</span>
-          </label>
-          <input
-            id="load"
-            type="number"
-            inputMode="numeric"
-            required
-            min={0}
-            max={MAX_LOAD_LBS}
-            step="any"
-            value={load}
-            onChange={(event) => setLoad(event.target.value)}
-          />
-        </div>
+      <div className="field departure">
+        <label htmlFor="departure">
+          Departure <span className="hint">{origin ? 'origin time' : 'local time'}</span>
+        </label>
+        <input
+          id="departure"
+          type="datetime-local"
+          required
+          value={departureValue}
+          onChange={(event) => setDeparture(event.target.value)}
+        />
       </div>
-      <fieldset className="field">
+      <div className="field load">
+        <label htmlFor="load">
+          Load <span className="hint">lb</span>
+        </label>
+        <input
+          id="load"
+          type="number"
+          inputMode="numeric"
+          required
+          min={0}
+          max={MAX_LOAD_LBS}
+          step="any"
+          value={load}
+          onChange={(event) => setLoad(event.target.value)}
+        />
+      </div>
+      <fieldset className="field interval">
         <legend>Check the weather every</legend>
         <div className="segments">
           {INTERVALS.map((value) => (
@@ -100,12 +98,12 @@ export const TripForm = memo(function TripForm({ busy, onSubmit }: Props) {
         </p>
       )}
       <button type="submit" className="primary" disabled={busy}>
-        {busy ? 'Checking routes and weather…' : 'Find the safest route'}
+        {busy ? 'Checking…' : 'Find the safest route'}
       </button>
       {!origin && !destination && (
         <button
           type="button"
-          className="link"
+          className="link example"
           onClick={() => {
             setOrigin(EXAMPLE.origin)
             setDestination(EXAMPLE.destination)
